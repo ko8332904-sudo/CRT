@@ -1,0 +1,6 @@
+{
+  "name": "CRT Pulse",
+  "description": "Candle Range Theory setup scanner, key levels inspector, and trading analytics workstation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

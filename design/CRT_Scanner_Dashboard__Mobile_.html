@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="my"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRT Pulse — Mobile Scanner</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="8e7c6fce1570d582===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#2A14B4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4338CA',
+        'light-on-primary-container': '#C1BEFF',
+        'light-secondary': '#006A63',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#99EFE5',
+        'light-on-secondary-container': '#006F67',
+        'light-tertiary': '#5C2F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7D4200',
+        'light-on-tertiary-container': '#FFB477',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E4E0F3',
+        'light-on-surface-variant': '#464554',
+        'light-outline': '#777586',
+        'light-outline-variant': '#C7C4D7',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-bullish': '#006C4A',
+        'light-on-bullish': '#FFFFFF',
+        'light-bullish-container': '#85F8C4',
+        'light-on-bullish-container': '#002114',
+        'light-bearish': '#BF0715',
+        'light-on-bearish': '#FFFFFF',
+        'light-bearish-container': '#FFDAD6',
+        'light-on-bearish-container': '#410002',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#C1BEFF',
+        'dark-secondary': '#80D5CB',
+        'dark-on-secondary': '#003733',
+        'dark-secondary-container': '#007068',
+        'dark-on-secondary-container': '#9AF0E5',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#7D4200',
+        'dark-on-tertiary-container': '#FFB477',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#464554',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#5148D7',
+        'dark-bullish': '#68DBA9',
+        'dark-on-bullish': '#003825',
+        'dark-bullish-container': '#005137',
+        'dark-on-bullish-container': '#85F8C4',
+        'dark-bearish': '#FFB4AB',
+        'dark-on-bearish': '#690005',
+        'dark-bearish-container': '#93000B',
+        'dark-on-bearish-container': '#FFDAD6',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Afacad Flux"', 'sans-serif'],
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Sticky Mobile Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant sticky top-0 z-20 px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">candlestick_chart</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-display-lg-mobile text-light-on-surface leading-none" data-design-text-token="display-lg-mobile">CRT Pulse</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Setup &amp; Key Levels</p>
+          </div>
+        </div>
+
+        <!-- Killzone Chip -->
+        <div data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+          <span class="font-body text-label-sm" data-design-text-token="label-sm">NY Live</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">01:42</span>
+        </div>
+      </div>
+
+      <!-- Timeframe + Phase Filter Row -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs" role="group" aria-label="Timeframe">
+          <button type="button" data-tf="D1" class="m-tf-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-sm text-light-on-surface-variant">
+            <span data-design-text-token="label-sm">D1</span>
+          </button>
+          <button type="button" data-tf="H4" aria-pressed="true" class="m-tf-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">
+            <span data-design-text-token="label-sm">H4</span>
+          </button>
+          <button type="button" data-tf="H1" class="m-tf-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-sm text-light-on-surface-variant">
+            <span data-design-text-token="label-sm">H1</span>
+          </button>
+        </div>
+
+        <span id="m-tf-pair" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">H4 -&gt; M15</span>
+      </div>
+
+      <!-- Horizontal Phase Chips -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" role="group" aria-label="AMD Phase Filter">
+        <button data-phase="ALL" aria-pressed="true" type="button" class="m-phase-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm">
+          <span data-design-text-token="label-sm">အားလုံး (6)</span>
+        </button>
+        <button data-phase="REENTRY" aria-pressed="false" type="button" class="m-phase-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-sm">
+          <span data-design-text-token="label-sm">Re-entry (2)</span>
+        </button>
+        <button data-phase="SWEEP" aria-pressed="false" type="button" class="m-phase-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-sm">
+          <span data-design-text-token="label-sm">Sweep (2)</span>
+        </button>
+        <button data-phase="RANGE" aria-pressed="false" type="button" class="m-phase-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-sm">
+          <span data-design-text-token="label-sm">Range (2)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Mobile Feed + Inline Key Levels Inspector -->
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Selected Pair Key Levels Summary Card -->
+      <section aria-label="Selected Setup Key Levels">
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <div class="flex items-center gap-gutter-xs">
+                <h2 id="m-ins-pair" class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">XAUUSD · H4 CRT</h2>
+                <span id="m-ins-bias" class="px-gutter-sm py-gutter-xs rounded-full bg-light-bullish-container text-light-on-bullish-container font-body text-label-sm" data-design-text-token="label-sm">Bullish</span>
+              </div>
+              <p id="m-ins-note" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+                CRT Low ကို Sweep လုပ်ပြီး Range အတွင်း ပြန်ပိတ်ထားသည်
+              </p>
+            </div>
+            <span id="m-ins-price" class="font-mono text-mono-lg text-light-on-surface tabular-nums" data-design-text-token="mono-lg">2,641.20</span>
+          </header>
+
+          <!-- Compact 2x2 Key Levels Grid -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded-sm bg-light-bullish-container text-light-on-bullish-container flex flex-col">
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">CRT High (TP)</span>
+              <span id="m-lvl-high" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">2,658.40</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-secondary-container text-light-on-secondary-container flex flex-col">
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Entry (M15 FVG)</span>
+              <span id="m-lvl-entry" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">2,638.80</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface flex flex-col">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">CRT Low (50% EQ)</span>
+              <span id="m-lvl-low" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">2,634.10</span>
+            </div>
+            <div class="p-gutter-sm rounded-sm bg-light-bearish-container text-light-on-bearish-container flex flex-col">
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Sweep SL</span>
+              <span id="m-lvl-sl" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">2,630.50</span>
+            </div>
+          </div>
+
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant">
+            <span id="m-ins-rr" class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">R:R 3.2 : 1 · M15 FVG</span>
+            <!-- COMPONENT: button-with-icon -->
+            <button id="m-copy-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              <span id="m-copy-label" data-design-text-token="label-md">Copy Levels</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Pair Watchlist Cards -->
+      <section aria-label="CRT Pair Watchlist" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Watchlist Setups</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">နှိပ်ပြီး ရွေးချယ်ပါ</span>
+        </div>
+        <div id="m-pair-list" class="flex flex-col gap-gutter-sm">
+          <!-- Populated by inline script -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const setups = [
+        { id: 'XAUUSD', pair: 'XAUUSD', price: '2,641.20', bias: 'Bullish', phase: 'REENTRY', phaseLabel: 'Re-entry', high: '2,658.40', entry: '2,638.80', low: '2,634.10', sl: '2,630.50', ltf: 'M15 FVG + MSS', rr: '3.2R', note: 'CRT Low ကို Sweep လုပ်ပြီး Range အတွင်း ပြန်ပိတ်ထားသည်' },
+        { id: 'EURUSD', pair: 'EURUSD', price: '1.0861', bias: 'Bearish', phase: 'SWEEP', phaseLabel: 'Sweep', high: '1.0864', entry: '1.0856', low: '1.0812', sl: '1.0879', ltf: 'M15 MSS စောင့်ဆိုင်း', rr: '2.5R', note: 'CRT High အပေါ် Sweep ဖြစ်နေပြီး Re-entry Close စောင့်နေသည်' },
+        { id: 'GBPUSD', pair: 'GBPUSD', price: '1.2645', bias: 'Bullish', phase: 'REENTRY', phaseLabel: 'Re-entry', high: '1.2710', entry: '1.2634', low: '1.2614', sl: '1.2598', ltf: 'M15 OB + FVG', rr: '2.8R', note: 'London Sweep ပြီးနောက် H4 Range အတွင်း Re-entry အတည်ပြုပြီး' },
+        { id: 'NAS100', pair: 'NAS100', price: '21,412.5', bias: 'Bearish', phase: 'SWEEP', phaseLabel: 'Sweep', high: '21,420.0', entry: '21,395.0', low: '21,200.0', sl: '21,465.0', ltf: 'M5 Sweep Only', rr: '3.0R', note: 'NY Open တွင် CRT High ကို Sweep လုပ်ထားပြီး Re-entry စောင့်နေသည်' },
+        { id: 'USDJPY', pair: 'USDJPY', price: '153.42', bias: 'Neutral', phase: 'RANGE', phaseLabel: 'Range Set', high: '153.85', entry: '—', low: '152.95', sl: '—', ltf: 'Accumulation', rr: '—', note: 'H4 Reference Candle Range အတွင်း Consolidation ဖြစ်နေသည်' },
+        { id: 'BTCUSD', pair: 'BTCUSD', price: '96,450', bias: 'Neutral', phase: 'RANGE', phaseLabel: 'Range Set', high: '97,200', entry: '—', low: '95,000', sl: '—', ltf: 'Accumulation', rr: '—', note: '97,200 နှင့် 95,000 ကြား Range ထဲတွင် ရှိနေသည်' }
+      ];
+
+      let activePhase = 'ALL';
+      let activeTf = 'H4';
+      let selectedId = 'XAUUSD';
+
+      function badgeClass(phase) {
+        if (phase === 'REENTRY') return 'bg-light-bullish-container text-light-on-bullish-container';
+        if (phase === 'SWEEP') return 'bg-light-warning-container text-light-on-warning-container';
+        return 'bg-light-surface-container text-light-on-surface-variant';
+      }
+
+      function renderInspector() {
+        const item = setups.find(s => s.id === selectedId) || setups[0];
+        document.getElementById('m-ins-pair').textContent = `${item.pair} · ${activeTf} CRT`;
+        const b = document.getElementById('m-ins-bias');
+        b.textContent = item.bias;
+        b.className = 'px-gutter-sm py-gutter-xs rounded-full font-body text-label-sm ' +
+          (item.bias === 'Bullish'
+            ? 'bg-light-bullish-container text-light-on-bullish-container'
+            : item.bias === 'Bearish'
+              ? 'bg-light-bearish-container text-light-on-bearish-container'
+              : 'bg-light-surface-container text-light-on-surface-variant');
+        document.getElementById('m-ins-note').textContent = item.note;
+        document.getElementById('m-ins-price').textContent = item.price;
+        document.getElementById('m-lvl-high').textContent = item.high;
+        document.getElementById('m-lvl-entry').textContent = item.entry;
+        document.getElementById('m-lvl-low').textContent = item.low;
+        document.getElementById('m-lvl-sl').textContent = item.sl;
+        document.getElementById('m-ins-rr').textContent = item.rr === '—' ? item.ltf : `R:R ${item.rr.replace('R', '')} : 1 · ${item.ltf}`;
+      }
+
+      function renderList() {
+        const list = document.getElementById('m-pair-list');
+        const filtered = activePhase === 'ALL' ? setups : setups.filter(s => s.phase === activePhase);
+        list.innerHTML = filtered.map(item => {
+          const isSel = item.id === selectedId;
+          const border = isSel ? 'border-light-primary bg-light-surface-container-low' : 'border-light-outline-variant bg-light-surface-container-lowest';
+          return `
+            <div
+              role="button"
+              tabindex="0"
+              data-id="${item.id}"
+              data-component-id="card-interactive-2"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="${border} border rounded-md p-gutter-md cursor-pointer flex flex-col gap-gutter-xs transition-colors duration-state-change"
+            >
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">${item.pair}</h3>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full ${badgeClass(item.phase)} font-body text-label-sm" data-design-text-token="label-sm">${item.phaseLabel}</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${item.price}</span>
+              </header>
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">H ${item.high} / L ${item.low}</span>
+                <span class="font-body text-body-sm text-light-primary" data-design-text-token="body-sm">${item.ltf}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-id]').forEach(el => {
+          el.addEventListener('click', () => {
+            selectedId = el.getAttribute('data-id');
+            renderList();
+            renderInspector();
+          });
+        });
+      }
+
+      document.querySelectorAll('.m-phase-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activePhase = chip.getAttribute('data-phase');
+          document.querySelectorAll('.m-phase-chip').forEach(c => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'm-phase-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm'
+              : 'm-phase-chip shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-body text-label-sm';
+          });
+          const visible = activePhase === 'ALL' ? setups : setups.filter(s => s.phase === activePhase);
+          if (visible.length && !visible.some(s => s.id === selectedId)) selectedId = visible[0].id;
+          renderList();
+          renderInspector();
+        });
+      });
+
+      document.querySelectorAll('.m-tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTf = btn.getAttribute('data-tf');
+          document.querySelectorAll('.m-tf-btn').forEach(b => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'm-tf-btn px-gutter-sm py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-body text-label-sm'
+              : 'm-tf-btn px-gutter-sm py-gutter-xs rounded-full font-body text-label-sm text-light-on-surface-variant';
+          });
+          const ltfMap = { D1: 'H1', H4: 'M15', H1: 'M5' };
+          document.getElementById('m-tf-pair').textContent = `${activeTf} -> ${ltfMap[activeTf]}`;
+          renderInspector();
+        });
+      });
+
+      document.getElementById('m-copy-btn').addEventListener('click', () => {
+        const item = setups.find(s => s.id === selectedId) || setups[0];
+        const summary = `${item.pair} (${activeTf} CRT)\nHigh: ${item.high}\nEntry: ${item.entry}\nLow: ${item.low}\nSL: ${item.sl}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        const label = document.getElementById('m-copy-label');
+        label.textContent = 'Copied!';
+        setTimeout(() => { label.textContent = 'Copy Levels'; }, 1500);
+      });
+
+      renderList();
+      renderInspector();
+    })();
+  </script>
+
+
+</body></html>
